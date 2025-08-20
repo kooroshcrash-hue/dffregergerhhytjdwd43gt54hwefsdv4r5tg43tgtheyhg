@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>بازی Poop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div id="balanceText">موجودی: 25,000,000</div>
+  </div>
+  <div class="header-right">
+    <span class="exit-text">خروج</span>
+    <div class="icons">
+      <img src="logo/sounds.png" alt="بلندگو" class="icon">
+      <img src="logo/lamp.png" alt="چراغ" class="icon">
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- پنل سمت چپ: بازی اصلی -->
+  <section class="game-panel">
+    <div class="row">
+      <div class="row-info">
+        <span class="row-title">ضریب: x3.50</span>
+        <span class="row-profit">برد: 0</span>
+        <span class="row-poop">پوپ ×3</span>
+      </div>
+      <div class="row-boxes">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-info">
+        <span class="row-title">ضریب: x2.00</span>
+        <span class="row-profit">برد: 0</span>
+        <span class="row-poop">پوپ ×2</span>
+      </div>
+      <div class="row-boxes">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-info">
+        <span class="row-title">ضریب: x1.85</span>
+        <span class="row-profit">برد: 0</span>
+        <span class="row-poop">پوپ ×2</span>
+      </div>
+      <div class="row-boxes">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-info">
+        <span class="row-title">ضریب: x1.45</span>
+        <span class="row-profit">برد: 0</span>
+        <span class="row-poop">پوپ ×1</span>
+      </div>
+      <div class="row-boxes">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-info">
+        <span class="row-title">ضریب: x1.25</span>
+        <span class="row-profit">برد: 0</span>
+        <span class="row-poop">پوپ ×1</span>
+      </div>
+      <div class="row-boxes">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- پنل وسط -->
+  <section class="center-panel">
+    <section class="bet-panel">
+      <div class="bet-header">شرط</div>
+      <div class="bet-input-box">
+        <label for="betAmount">مبلغ</label>
+        <div class="bet-input-wrapper">
+          <input type="number" id="betAmount" value="1000">
+          <button class="bet-multiplier" id="doubleBtn">x2</button>
+          <button class="bet-multiplier" id="halfBtn">1/2</button>
+        </div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-bar">
+          <span id="timerText">انتخاب باکس در 5.00 ثانیه</span>
+        </div>
+      </div>
+      <button id="betButton" class="bet-submit">ثبت شرط</button>
+    </section>
+    <div class="chat-panel" id="chat"></div>
+  </section>
+
+  <!-- پنل سمت راست (بازیکنان) -->
+<div class="players-panel">
+  <div class="player-header">
+    <div class="cell">کاربر</div>
+    <div class="cell">@</div>
+    <div class="cell">شرط</div>
+    <div class="cell">سود</div>
+  </div>
+  <div id="players" class="players-list"></div>
+</div>
+<div class="desktop game-controls" style="padding-bottom: 5px !important;">                <div class="desktop">                    <div class="tab-link">برترین بازیکنان</div>                    <div class="clear"></div>                </div>                <div class="top-players-container"><div class="top-player">محمد فا<br><span>94,296,893</span></div><div class="top-player">شایان تل@poop_org<br><span>53,043,200</span></div><div class="top-player">Yas....<br><span>38,500,001</span></div><div class="top-player">Dana<br><span>35,000,000</span></div><div class="top-player">Mncsy9jf<br><span>35,000,000</span></div><div class="top-player">حسن هدایتی<br><span>35,000,000</span></div><div class="clear"></div></div>            </div>
+
+</main>
+
+<script src="script.js"></script>
+<script src="players.js"></script>
+</body>
+</html>

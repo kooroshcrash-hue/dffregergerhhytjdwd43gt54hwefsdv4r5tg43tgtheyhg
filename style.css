@@ -1,0 +1,364 @@
+body {
+  font-family: sans-serif;
+  background: #fff;
+  direction: rtl;
+  margin: 0;
+}
+
+/* هدر */
+.header {
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  font-weight: bold;
+  color: #333;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.exit-text {
+  color: #f68b2c;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+/* کانتینر اصلی */
+.container {
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+}
+
+/* گیم پنل */
+.game-panel {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* حالت عادی هر ردیف */
+.row {
+  background: #2d2d3a url("/logo/POOP.png");
+  background-size: cover;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.5s ease; /* انیمیشن نرم */
+}
+
+/* وقتی ردیف فعال باشه */
+.row.active {
+  background: orange !important;
+}
+
+/* تیتر ردیف‌ها */
+.row-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+.row-info img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* باکس‌ها */
+.row-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  height: 80px;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid #555;
+  background: #fff; /* بک‌گراند سفید پشت عکس */
+}
+
+.cell img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+
+/* انیمیشن باز شدن باکس */
+@keyframes revealBox {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.cell.revealed img {
+  animation: revealBox 0.5s ease;
+}
+
+/* پنل وسط */
+.center-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bet-panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0;
+  overflow: hidden;
+}
+.bet-header {
+  background: #e5e5e5;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 1px solid #ccc;
+}
+
+.bet-input-box {
+  padding: 15px;
+}
+
+.bet-input-box label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.bet-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bet-input-wrapper input {
+  flex: 1;
+  border: none;
+  padding: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.bet-input-wrapper button {
+  border: none;
+  background: #f2f2f2;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bet-input-wrapper button:hover {
+  background: #ddd;
+}
+
+/* تایمر */
+.timer-box {
+  width: 100%;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+.timer-progress {
+  position: relative;
+  height: 30px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin: 15px;
+  overflow: hidden;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.timer-fill {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: #f5deb3; /* کرمی */
+  transition: width 0.1s linear;
+}
+
+.timer-progress span {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  line-height: 30px;
+  color: #000;
+}
+
+.bet-submit {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #f68b2c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bet-submit:hover {
+  background: #e67e22;
+}
+
+/* پنل چت */
+.chat-panel {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* پنل بازیکنان */
+.players-panel {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 13px;
+}
+.cell.backbox {
+  background-image: url("logo/backbox.png");
+  background-size: cover;     /* تصویر کل باکس را می‌پوشاند */
+  background-position: center; /* وسط باکس قرار گیرد */
+  background-repeat: no-repeat;
+}
+.players-panel {
+  width: 100%;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.player-header, .player-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.player-header {
+  background: #fafafa;
+  font-weight: bold;
+}
+
+.cell {
+  padding: 4px 8px;
+}
+
+.bet {
+  color: orange;
+}
+
+.player-row:nth-child(even) {
+  background: #fdfdfd;
+}
+/* حالت موبایل */
+@media (max-width: 768px) {
+  body {
+    background: #2d2d2d; /* مثل عکس */
+  }
+
+  .container {
+    flex-direction: column;   /* همه زیر هم */
+    gap: 10px;
+    padding: 5px;
+  }
+
+  .game-panel {
+    order: 1;
+    width: 100%;
+  }
+
+  .center-panel {
+    order: 2;
+    width: 100%;
+  }
+
+  .players-panel {
+    order: 3;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .row-boxes {
+    grid-template-columns: repeat(3, 1fr); /* باکس‌ها مربعی‌تر بشن */
+  }
+
+  .cell {
+    height: 70px; /* باکس‌ها کوچکتر برای موبایل */
+  }
+
+  .bet-input-wrapper input {
+    font-size: 16px;
+    padding: 6px;
+  }
+
+  .bet-submit {
+    font-size: 18px;
+    padding: 14px;
+  }
+
+  /* هدر */
+  .header {
+    flex-direction: row-reverse; /* مثل عکس */
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .header-left, .header-right {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .exit-text {
+    font-size: 13px;
+  }
+}
